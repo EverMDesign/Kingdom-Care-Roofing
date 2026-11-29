@@ -11,19 +11,22 @@ export async function POST(request: Request) {
     }
 
     const body = await request.json();
-    const { city, slug } = body;
+    const { city, slug, type } = body;
 
-    if (!city || !slug) {
+    // WorkPress sends { city, slug } when a project changes and { type: 'settings' }
+    // when company details change.
+    if (type !== 'settings' && (!city || !slug)) {
       return NextResponse.json({ error: 'Missing city or slug' }, { status: 400 });
     }
 
-    revalidatePath(`/${city}/${slug}`);
-    revalidatePath('/');
+    // Refresh the whole site: projects and company details appear on many pages.
+    // Each page is rebuilt on its next visit.
+    revalidatePath('/', 'layout');
+    revalidatePath('/sitemap.xml');
 
     return NextResponse.json({
       revalidated: true,
       timestamp: new Date().toISOString(),
-      path: `/${city}/${slug}`,
     });
   } catch (err) {
     console.error('[WorkPress] Revalidation error:', err);
