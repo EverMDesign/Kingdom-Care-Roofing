@@ -511,3 +511,20 @@ Outage note: the site was down while the Vercel team was paused (from 2026-11-27
 **Next Steps:** Merge and deploy feature/workpress-ping after the WorkPress caching branch is live, then test a project edit and a settings change on the live site (confirms the webhook is registered and the secret matches)
 
 ---
+
+## 2026-11-29 — 02:11
+
+Fixed the WorkPress ping receiver never being reachable.
+
+**Cause:** the project's routes live in app/, but the receiver was in src/app/api/revalidate, which Next ignores. POST /api/revalidate returned 404 on the live site.
+
+**Fix:** moved it to app/api/revalidate/route.ts.
+
+**Verified:** build of a local copy lists /api/revalidate; a settings ping returned 200 with the right token and 401 with a wrong one.
+
+**Files:** app/api/revalidate/route.ts
+
+**Status:** ✅ Complete (published to main)
+**Next Steps:** Edit a project in WorkPress and confirm the live site updates (confirms webhook registration and matching secret)
+
+---
