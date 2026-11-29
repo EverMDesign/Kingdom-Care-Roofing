@@ -493,3 +493,21 @@ Fixed service-area schema generation to use the shared BUSINESS_CONFIG via build
 Type scale and container standardization. tailwind.config.ts now replaces Tailwind's font sizes with the 7px-multiple scale (sm 14, base 17.5, md 21, lg 28, xl 35, 2xl 42, 3xl 49, 4xl 63, 5xl 70, 6xl 77) with line-heights; the custom size names (xs-fine, nav, body, subheading, heading, display, display-sm, hero) were removed and every size class in src and app was mapped to the nearest step, including arbitrary px sizes and two @apply lines in globals.css. max-w-content changed from 1400px to 1440px. Body default set to 14px. A blanket text-sm to text-base change was applied and then reverted by comparing against the last commit (122 text-sm, 40 text-base now). The 14px tweaks made on 41 Roofing (CTAs, hero form, reviews) were not applied here.
 
 **Files:** tailwind.config.ts, app/globals.css, src and app components (size class swaps). **Open:** not checked in a browser; headings render one or two steps smaller than before; npm build passes.
+
+## 2026-11-29 — 01:57
+
+WorkPress ping receiver update (branch feature/workpress-ping, commit 3b62e0e).
+
+**Changes**
+- src/app/api/revalidate now accepts { type: 'settings' } as well as { city, slug }, and refreshes the whole site (revalidatePath('/', 'layout') and the sitemap).
+
+**Verified:** type check only; not run or tested live.
+
+Outage note: the site was down while the Vercel team was paused (from 2026-11-27, Hobby CPU limit). It loaded again (HTTP 200) after the upgrade to Pro. The projects page was empty while the database was over quota, and showed projects again after the Neon plan add-on.
+
+**Files:** src/app/api/revalidate/route.ts
+
+**Status:** In Progress (committed on a branch, not pushed or live)
+**Next Steps:** Merge and deploy feature/workpress-ping after the WorkPress caching branch is live, then test a project edit and a settings change on the live site (confirms the webhook is registered and the secret matches)
+
+---
